@@ -36,6 +36,7 @@ When creating a new note, you can use this structure:
 - `sort`
 - `uniq`
 - `wc`
+- `strings`
 
 ## Examples
 - `find / -type f -user bandit7 -group bandit6 -size 33c -name "*.password"`
@@ -45,4 +46,5 @@ When creating a new note, you can use this structure:
 - `sort file.txt | uniq -u` - sorts the data alphabetically then passes it to `uniq`
     as input which then uses the `-u` option to check only ONE occurrance of a line
 - `wc -l file.txt` - counts the number of words in file.txt and stdouts it line-by-line
-
+- `strings file.txt` - pull out the printable text first
+- `strings file.txt | grep "="` - pull out the printable text first, then filter for `=`
