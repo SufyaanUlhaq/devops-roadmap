@@ -37,6 +37,7 @@ When creating a new note, you can use this structure:
 - `uniq`
 - `wc`
 - `strings`
+- `base64`
 
 ## Examples
 - `find / -type f -user bandit7 -group bandit6 -size 33c -name "*.password"`
@@ -48,3 +49,5 @@ When creating a new note, you can use this structure:
 - `wc -l file.txt` - counts the number of words in file.txt and stdouts it line-by-line
 - `strings file.txt` - pull out the printable text first
 - `strings file.txt | grep "="` - pull out the printable text first, then filter for `=`
+- `cat file.txt | base64 -d` - reads the file and sends it to stdin for base64 to decode
+    using `-d`. If encoding to base64, remove `-d`
