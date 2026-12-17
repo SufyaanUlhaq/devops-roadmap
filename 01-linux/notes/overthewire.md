@@ -38,6 +38,10 @@ When creating a new note, you can use this structure:
 - `wc`
 - `strings`
 - `base64`
+- `xxd`
+- `gzip`
+- `bzip2`
+- `tar`
 
 ## Examples
 - `find / -type f -user bandit7 -group bandit6 -size 33c -name "*.password"`
@@ -51,3 +55,15 @@ When creating a new note, you can use this structure:
 - `strings file.txt | grep "="` - pull out the printable text first, then filter for `=`
 - `cat file.txt | base64 -d` - reads the file and sends it to stdin for base64 to decode
     using `-d`. If encoding to base64, remove `-d`
+- `xxd input-file output-file` - creates a hexdump
+- `xxd -r input-file output-file` - reverts the hexdump to retrieve actual data in a file
+- `xxd file | head` - reads the first 10 lines of contents of the hexdump file. 
+    The file has a file signature in the first line of its contents.
+    The file signature header is based on either the file being a `gzip` file or `bzip2` file.
+    `gzip` File signature header: `\x1F\x8B\x08` aka `1f8b`.
+     `bzip2` File signature header: `452a` = BZ, `68` = h = version 2 = bzip2
+- `gzip file` - compresses a file into gzip with a `.gz` extension
+- `bzip2 file` - compresses a file into bzip2 with a `.bz2` extension
+- `gzip -d file.gz` - decompresses a gzip file  
+- `bzip -d file.bz2` - decompresses a bzip2 file
+- `tar -xf file.tar` - extract an archive within a file inside this file.tar using `-xf`
