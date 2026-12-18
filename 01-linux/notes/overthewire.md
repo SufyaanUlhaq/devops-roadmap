@@ -42,6 +42,7 @@ When creating a new note, you can use this structure:
 - `gzip`
 - `bzip2`
 - `tar`
+- `scp`
 - `ssh`
 
 ## Examples
@@ -68,4 +69,7 @@ When creating a new note, you can use this structure:
 - `gzip -d file.gz` - decompresses a gzip file  
 - `bzip -d file.bz2` - decompresses a bzip2 file
 - `tar -xf file.tar` - extract an archive within a file inside this file.tar using `-xf`
+- `scp -P 2220 url:file` - uses ssh to transfer data over the network. To retrieve a file
+    from a remote host i.e. `scp -P <port> <user>@<IP>:<remotefilepath> <localfilepath>`.
+    To send a file to a remote host, the local file path needs to be at the beginning.
 - `ssh -i sshkey.private hello@url.org -p 2220` - ssh into a server using a private key
