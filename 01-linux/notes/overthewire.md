@@ -42,6 +42,7 @@ When creating a new note, you can use this structure:
 - `gzip`
 - `bzip2`
 - `tar`
+- `ssh`
 
 ## Examples
 - `find / -type f -user bandit7 -group bandit6 -size 33c -name "*.password"`
@@ -67,3 +68,4 @@ When creating a new note, you can use this structure:
 - `gzip -d file.gz` - decompresses a gzip file  
 - `bzip -d file.bz2` - decompresses a bzip2 file
 - `tar -xf file.tar` - extract an archive within a file inside this file.tar using `-xf`
+- `ssh -i sshkey.private hello@url.org -p 2220` - ssh into a server using a private key
